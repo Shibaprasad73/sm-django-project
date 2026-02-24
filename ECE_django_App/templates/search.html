@@ -1,0 +1,50 @@
+<html>
+
+<head>
+    <title>Search Product</title>
+</head>
+
+<body>
+
+    
+    <h2>Search Product</h2>
+    <form  method="GET" action="/search_product">
+                    
+                    <input type="text" name="q" placeholder="Enter Product or Brand" valu="{{query|default:''}}">
+                    <input type="submit" value="Search">
+    </form>
+    <hr>
+    
+    <h3>Search Result</h3>
+
+    {% if product %}
+    <table border="1">
+        <tr>
+            <th>Product Name</th>
+            <th>Brand Name</th>
+            <th>Price</th>
+        </tr>
+        {% for x in product %}
+        <tr>
+            <td>{{ x.pname }}</td>
+            <td>{{ x.bname }}</td>
+            <td>{{ x.price }}</td>
+            <td><a href="/update/{{x.id}}">Modify</a></td>
+            <td><a href="/delete/{{x.id}}">Delete</a></td>
+
+        </tr>
+        
+        {% endfor %}
+    </table>
+    {% elif query %}
+
+    <p>No Product Available</p>
+
+    {% endif %}
+    
+
+    <hr>
+     <a href="product_page">Add New Product</a>
+</body>
+
+</html>

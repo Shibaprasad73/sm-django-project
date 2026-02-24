@@ -1,0 +1,33 @@
+<html>
+
+<head>
+    <title>Home Page</title>
+</head>
+
+<body>
+    
+    <h1>Welcome to product page</h1>
+    <a href="/modify_page">Modify Your Product</a>
+    <form action="/product" method="Post">
+        {% csrf_token %} 
+            <table>
+                <tr>
+                    <th>Product Name</th>
+                    <td><input type="text" placeholder="Enter the product" name="pname" required></td>
+                </tr>
+                <tr>
+                    <th>Brand Name</th>
+                    <td><input type="text" placeholder="Enter the Brand Name" name="bname" required></td>
+                </tr>
+                <tr>
+                    <th>Product Price</th>
+                    <td><input type="text" placeholder="Enter Product Price" name="price" required></td>
+                </tr>
+                    <th><input type="submit" value="Submit"></th>
+                    <th><input type="reset" value="Reset"></th>
+                </tr>
+            </table>
+    </form>
+</body>
+
+</html>

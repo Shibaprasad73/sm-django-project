@@ -1,0 +1,28 @@
+<html>
+
+<head>
+    <title>Home Page</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Modify page</h1>
+    <form action="" method="POST">
+        {% csrf_token %} 
+            <table>
+                <tr>
+                    <th>Product Name</th>
+                    <td><input type="text" placeholder="Enter Your Product Name" name="pname" value="{{ product.pname }}"  required></td>
+                </tr>
+                <tr>
+                    <th>Product Price</th>
+                    <td><input type="text" placeholder="Enter Your Product Price" name="price" value="{{ product.price }}" required></td>
+                </tr>
+                    <th><input type="submit" value="Modify"></th>
+                    <th><input type="reset" value="Reset"></th>
+                </tr>
+            </table>
+    </form>
+</body>
+
+</html>
